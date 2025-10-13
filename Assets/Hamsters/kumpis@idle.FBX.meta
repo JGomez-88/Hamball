@@ -1,0 +1,207 @@
+fileFormatVersion: 2
+guid: a892d325a8dfb2249b8090f6ece2d19c
+ModelImporter:
+  serializedVersion: 22200
+  internalIDToNameTable: []
+  externalObjects: {}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 3
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton:
+    - name: kumpis@idle(Clone)
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: HAMster
+      parentName: kumpis@idle(Clone)
+      position: {x: -0, y: 0.049453735, z: 5.147664}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Character001
+      parentName: kumpis@idle(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.5000001, y: -0.50000006, z: -0.4999999, w: 0.49999997}
+      scale: {x: 1, y: 1, z: 1}
+    - name: CATRigLLegPlatform
+      parentName: kumpis@idle(Clone)
+      position: {x: -5.856115, y: -0.0000009930608, z: -10.310723}
+      rotation: {x: 0.50000006, y: -0.49999994, z: -0.49999994, w: 0.50000006}
+      scale: {x: 1, y: 1, z: 1}
+    - name: CATRigRLegPlatform
+      parentName: kumpis@idle(Clone)
+      position: {x: 5.8561172, y: -0.000000993061, z: -10.310722}
+      rotation: {x: 0.50000006, y: -0.49999994, z: -0.49999994, w: 0.50000006}
+      scale: {x: 1, y: 1, z: 1}
+    - name: CATRigLLegPlatform 1
+      parentName: kumpis@idle(Clone)
+      position: {x: -5.759819, y: 0.000002343198, z: 18.305471}
+      rotation: {x: 0.50000006, y: -0.49999994, z: -0.49999994, w: 0.50000006}
+      scale: {x: 1, y: 1, z: 1}
+    - name: CATRigRLegPlatform 1
+      parentName: kumpis@idle(Clone)
+      position: {x: 5.7598133, y: 0.0000023431976, z: 18.305471}
+      rotation: {x: 0.50000006, y: -0.49999994, z: -0.49999994, w: 0.50000006}
+      scale: {x: 1, y: 1, z: 1}
+    - name: CATRigRibcageBack
+      parentName: kumpis@idle(Clone)
+      position: {x: 1.8758328e-12, y: 13.454129, z: -6.0953655}
+      rotation: {x: 0.50000006, y: -0.50000006, z: -0.4999999, w: 0.5}
+      scale: {x: 1.0075175, y: 1.0211174, z: 1.0115433}
+    - name: CATRigSpine
+      parentName: CATRigRibcageBack
+      position: {x: -0.000096321106, y: 7.977624, z: -0.0000012045874}
+      rotation: {x: -0.00000010430813, y: 0.00000013411045, z: 0.22665592, w: -0.97397494}
+      scale: {x: 0.9830262, y: 1.0029929, z: 0.99429405}
+    - name: CATRigRibcageFront
+      parentName: CATRigSpine
+      position: {x: -12.512609, y: 0, z: -2.2737368e-13}
+      rotation: {x: 0.000000017201, y: -0.00000012089143, z: -0.022280619, w: -0.9997518}
+      scale: {x: 0.9962966, y: 0.9895113, z: 0.9942616}
+    - name: CATRigSpine
+      parentName: CATRigRibcageFront
+      position: {x: -5.221305, y: 0, z: -8.1399776e-11}
+      rotation: {x: 0.0000071823597, y: 0.00009267155, z: 0.21374168, w: 0.9768902}
+      scale: {x: 1.0006428, y: 0.9993574, z: 1}
+    - name: CATRibcageHead
+      parentName: CATRigSpine
+      position: {x: -3.1539955, y: 0, z: 2.3283064e-10}
+      rotation: {x: -0.0000071969475, y: -0.000092731156, z: -0.21374168, w: 0.9768902}
+      scale: {x: 0.9994611, y: 1.0005398, z: 1.0000001}
+    - name: CATRigRLeg1
+      parentName: CATRigRibcageFront
+      position: {x: -0.23839569, y: 5.069665, z: -6.014336}
+      rotation: {x: -0.6738231, y: 0.42262015, z: -0.5178162, w: -0.31499362}
+      scale: {x: 0.9993502, y: 1.000646, z: 1.000004}
+    - name: CATRigRLegAnkle
+      parentName: CATRigRLeg1
+      position: {x: -5.7383127, y: 0, z: 0}
+      rotation: {x: -0.0351472, y: 0.020959554, z: -0.051118232, w: 0.9978539}
+      scale: {x: 0.99987704, y: 1.0001299, z: 0.99999297}
+    - name: CATRigLLeg1
+      parentName: CATRigRibcageFront
+      position: {x: -0.23839474, y: 5.069661, z: 6.014339}
+      rotation: {x: -0.6737979, y: 0.42266068, z: 0.5177969, w: 0.31502503}
+      scale: {x: 0.9993498, y: 1.0006427, z: 1.000007}
+    - name: CATRigLLegAnkle
+      parentName: CATRigLLeg1
+      position: {x: -5.7383122, y: 0, z: 0.00000047683716}
+      rotation: {x: 0.035142858, y: -0.020962806, z: -0.051173735, w: 0.99785113}
+      scale: {x: 0.9998759, y: 1.0001312, z: 0.999993}
+    - name: CATRigRLeg1
+      parentName: CATRigRibcageBack
+      position: {x: 4.471821, y: -5.888284, z: -6.2235384}
+      rotation: {x: -0.11351606, y: 0.98981565, z: -0.08341498, w: 0.020522892}
+      scale: {x: 0.99118996, y: 0.98084354, z: 1.0079598}
+    - name: CATRigRLegAnkle
+      parentName: CATRigRLeg1
+      position: {x: -6.392746, y: 0.00000047683716, z: 0}
+      rotation: {x: -0.08120665, y: 0.038785458, z: 0.16837782, w: 0.98160595}
+      scale: {x: 0.99734277, y: 1.0023717, z: 1.0003172}
+    - name: CATRigLLeg1
+      parentName: CATRigRibcageBack
+      position: {x: 4.471821, y: -5.888284, z: 6.2235403}
+      rotation: {x: -0.113531455, y: 0.9898137, z: 0.083427966, w: -0.020479724}
+      scale: {x: 0.99118924, y: 0.98084414, z: 1.007961}
+    - name: CATRigLLegAnkle
+      parentName: CATRigLLeg1
+      position: {x: -6.392746, y: -0.00000047683716, z: 0}
+      rotation: {x: 0.08119271, y: -0.038622793, z: 0.16855522, w: 0.981583}
+      scale: {x: 0.9973375, y: 1.0023781, z: 1.000316}
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 1
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
