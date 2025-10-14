@@ -6,9 +6,10 @@ public class PlayerController : MonoBehaviour
 {
     private Rigidbody playerRb;
     private GameObject focalPoint;
+    public float speed = 5.0f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    public float rollSpeed = 4.0f; // Adjust this value in the Inspector for desired speed
+    public float rollSpeed = 10f; // Adjust this value in the Inspector for desired speed
     private Rigidbody rb;
 
     void Start()
