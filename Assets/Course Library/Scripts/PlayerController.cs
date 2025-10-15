@@ -1,11 +1,12 @@
-using UnityEngine;
 
+
+
+using UnityEngine;
 
 
 public class PlayerController : MonoBehaviour
 {
     private Rigidbody playerRb;
-    private GameObject focalPoint;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public float rollSpeed = 4.0f; // Adjust this value in the Inspector for desired speed
@@ -15,17 +16,20 @@ public class PlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>(); // Get the Rigidbody component of the ball
     }
-
-    void FixedUpdate() // Use FixedUpdate for physics-related operations
+    void FixedUpdate()
     {
-        // Get input for horizontal movement (left/right arrow keys or A/D)
         float moveHorizontal = Input.GetAxis("Horizontal");
         float moveVertical = Input.GetAxis("Vertical");
 
-        // Combine input into a single vector
-        Vector3 movement = new Vector3(moveHorizontal, 0.0f, moveVertical);
+        if (transform.position.y < -4f)
+        {
+            Destroy(gameObject);
+        }
 
-        // Apply force to the Rigidbody to roll the ball
-        rb.AddForce(movement * rollSpeed);
+        Vector3 moveDirection = new Vector3(moveHorizontal, 0f, moveVertical).normalized;
+
+        // Use force but clear old velocity to avoid buildup
+        rb.linearVelocity = Vector3.Lerp(rb.linearVelocity, moveDirection * rollSpeed, 0.2f);
     }
+   
 }
