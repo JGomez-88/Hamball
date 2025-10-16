@@ -29,6 +29,7 @@ public class LevelManager : MonoBehaviour
         
     }
 
+    //Changes level to the level specified in the string parameter
     public void ChangeLevel(string sceneName)
     {
         AsyncOperation sceneLoader = SceneManager.LoadSceneAsync(sceneName);
@@ -38,6 +39,7 @@ public class LevelManager : MonoBehaviour
 
     }
 
+    //Quits the game
     public void QuitGame()
     {
         Application.Quit();
