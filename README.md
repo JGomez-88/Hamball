@@ -1,6 +1,6 @@
-Hamball - Play as a hamster and fight against other hamsters in different envioronmnents/maps.  
+Hamball - Play as a hamster and battle waves of oncoming hamster in different maps. 
 
-Win Condition - Knock off all the other hamsters while stay remaining on the map.  
+Win Condition - Knock off all the other hamsters off while remaining on the map through the finallevel.  
 
 Controls:   
  - WASD or Arrow Keys to move.  
