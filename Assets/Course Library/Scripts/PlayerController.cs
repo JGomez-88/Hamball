@@ -1,35 +1,63 @@
-
-
-
 using UnityEngine;
-
+using System.Collections;
+using System.Collections.Generic;
 
 public class PlayerController : MonoBehaviour
 {
-    private Rigidbody playerRb;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    public float rollSpeed = 4.0f; // Adjust this value in the Inspector for desired speed
     private Rigidbody rb;
+
+    public float rollSpeed = 5.0f;
+    public bool hasPowerup;
+
+    // You can tune these values in the Inspector
+    public float speedMultiplier = 2.05f;
+    public float massMultiplier = 1.5f;
+    public float powerupDuration = 6f;
+
+    private float originalRollSpeed;
+    private float originalMass;
 
     void Start()
     {
-        rb = GetComponent<Rigidbody>(); // Get the Rigidbody component of the ball
+        rb = GetComponent<Rigidbody>();
+        originalRollSpeed = rollSpeed;
+        originalMass = rb.mass;
     }
+
     void FixedUpdate()
     {
         float moveHorizontal = Input.GetAxis("Horizontal");
         float moveVertical = Input.GetAxis("Vertical");
 
-        if (transform.position.y < -4f)
+        if (transform.position.y < -.9f)
         {
             Destroy(gameObject);
         }
 
         Vector3 moveDirection = new Vector3(moveHorizontal, 0f, moveVertical).normalized;
 
-        // Use force but clear old velocity to avoid buildup
-        rb.linearVelocity = Vector3.Lerp(rb.linearVelocity, moveDirection * rollSpeed, 0.2f);
+        // Faster acceleration: increase the lerp factor
+        rb.linearVelocity = Vector3.Lerp(rb.linearVelocity, moveDirection * rollSpeed, 0.4f);
     }
-   
+
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Powerup"))
+        {
+            hasPowerup = true;
+            Destroy(other.gameObject);
+            StartCoroutine(PowerupCountdownRoutine());
+            rollSpeed *= speedMultiplier;
+            rb.mass *= massMultiplier;
+        }
+    }
+
+    IEnumerator PowerupCountdownRoutine()
+    {
+        yield return new WaitForSeconds(powerupDuration);
+        hasPowerup = false;
+        rollSpeed = originalRollSpeed;
+        rb.mass = originalMass;
+    }
 }
