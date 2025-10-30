@@ -40,7 +40,22 @@ public class PlayerController : MonoBehaviour
         rb.linearVelocity = Vector3.Lerp(rb.linearVelocity, moveDirection * rollSpeed, 0.4f);
     }
 
+    //Getters
+    public float getOriginalSpeed()
+    {
+        return originalRollSpeed;
+    }
+    public float getOriginalMass()
+    {
+        return originalMass;
+    }
+    //This one isn't super necessary because of the GetComponent function but it's here for consistency
+    public Rigidbody getRigidBody()
+    {
+        return rb;
+    }
 
+    /*
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Powerup"))
@@ -60,4 +75,5 @@ public class PlayerController : MonoBehaviour
         rollSpeed = originalRollSpeed;
         rb.mass = originalMass;
     }
+    */
 }

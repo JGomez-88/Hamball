@@ -50,12 +50,15 @@
   <ItemGroup>
     <Compile Include="Assets\Course Library\Scripts\SpawnManager.cs" />
     <Compile Include="Assets\FastMesh\Scripts\SceneViewText.cs" />
+    <Compile Include="Assets\Course Library\Scripts\PowerupObject.cs" />
     <Compile Include="Assets\Course Library\Scripts\PlayerController.cs" />
+    <Compile Include="Assets\Course Library\Scripts\PowerupManager.cs" />
     <Compile Include="Assets\Course Library\Scripts\LoseZone.cs" />
     <Compile Include="Assets\Course Library\Scripts\EventSystem.cs" />
     <Compile Include="Assets\Course Library\Scripts\Enemy.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
     <Compile Include="Assets\Course Library\Scripts\LevelManager.cs" />
+    <Compile Include="Assets\Course Library\Scripts\PowerupSpawner.cs" />
     <Compile Include="Assets\Course Library\Scripts\PauseManager.cs" />
   </ItemGroup>
   <ItemGroup>
