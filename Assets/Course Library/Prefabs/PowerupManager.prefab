@@ -143,8 +143,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   powerupSpawners:
+  - {fileID: 6791187983470381715}
+  - {fileID: 6617124491260828524}
+  - {fileID: 3392095395235538294}
   - {fileID: 6782503798091900714}
-  - {fileID: 0}
   spawnInterval: 15
   spawnTimer: 5
 --- !u!1 &4022994837991462279
