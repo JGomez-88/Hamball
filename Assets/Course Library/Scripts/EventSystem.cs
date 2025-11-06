@@ -18,13 +18,14 @@ public class EventManager : MonoBehaviour
 
     private void Update()
     {
-        if (targetObject == null)
+        /*if (targetObject == null)
         {
             Debug.Log("Player Lost!");
             GameOverUI.SetActive(true);
             // Perform actions after destruction, e.g., disable this script
             enabled = false;
-        }
+        }*/
+
         // Toggle pause with P
         if (Input.GetKeyDown(KeyCode.P))
         {

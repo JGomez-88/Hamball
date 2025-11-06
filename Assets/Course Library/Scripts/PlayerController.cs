@@ -16,12 +16,14 @@ public class PlayerController : MonoBehaviour
 
     private float originalRollSpeed;
     private float originalMass;
+    private GameObject LevelManager;
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         originalRollSpeed = rollSpeed;
         originalMass = rb.mass;
+        LevelManager = GameObject.FindWithTag("LevelManager");
     }
 
     void FixedUpdate()
@@ -31,6 +33,7 @@ public class PlayerController : MonoBehaviour
 
         if (transform.position.y < -.9f)
         {
+            LevelManager.GetComponent<LevelManager>().GameOver();
             Destroy(gameObject);
         }
 

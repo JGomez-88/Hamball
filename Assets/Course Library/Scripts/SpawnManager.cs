@@ -5,7 +5,12 @@ public class SpawnManager : MonoBehaviour
     public GameObject enemyPrefab;
     public int enemiesPerWave = 2;
     public float spawnRange = 8.5f;
-    private int wave = 0;
+    public int additionalEnemiesPerWave = 2;
+    public const int MAX_WAVES = 2;
+    
+    [SerializeField] private int wave = 0;
+    private GameObject LevelManager;
+    private bool gameEnded = false;
 
     //void Start() => 
 
@@ -16,10 +21,13 @@ public class SpawnManager : MonoBehaviour
     {
         //Instantiate(enemyPrefab, GenerateSpawnPosition(), enemyPrefab.transform.rotation);
         SpawnWave();
+        LevelManager = GameObject.FindWithTag("LevelManager");
+        gameEnded = false;
     }
 
     void SpawnWave()
     {
+        wave++;
         for (int i = 0; i < enemiesPerWave; i++)
         {
             Instantiate(enemyPrefab, GenerateSpawnPosition(), enemyPrefab.transform.rotation);
@@ -36,11 +44,20 @@ public class SpawnManager : MonoBehaviour
     void Update()
     {
          // when all enemies are gone, start next wave
-        if (GameObject.FindGameObjectsWithTag("Enemy").Length == 0)
+        if (GameObject.FindGameObjectsWithTag("Enemy").Length == 0 && !gameEnded)
         {
-            wave++;
-            enemiesPerWave += 2; // optional difficulty ramp
-            SpawnWave();
+            gameEnded = true;
+
+            if (wave >= MAX_WAVES)
+            {
+                LevelManager.GetComponent<LevelManager>().LevelComplete();
+                enabled = false;
+            }
+            else
+            {
+                enemiesPerWave += additionalEnemiesPerWave; // optional difficulty ramp
+                SpawnWave();
+            }
         }
     }
 }
