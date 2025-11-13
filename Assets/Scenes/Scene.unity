@@ -2039,6 +2039,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyPrefab: {fileID: 4833220198934702192, guid: a86609f1eac8d4b4988fbf8c66a889bb, type: 3}
+  enemy2Prefab: {fileID: 0}
   enemiesPerWave: 2
   spawnRange: 8.5
 --- !u!4 &1650490088
@@ -2069,6 +2070,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyPrefab: {fileID: 4997769745720678581, guid: 07e146701d49d9c47a1eb672ca027bd6, type: 3}
+  enemy2Prefab: {fileID: 0}
   enemiesPerWave: 2
   spawnRange: 8.5
 --- !u!1001 &7305732181041295649
