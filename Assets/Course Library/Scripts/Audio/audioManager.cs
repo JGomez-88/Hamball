@@ -53,4 +53,9 @@ public class audioManager : MonoBehaviour
             sfxSource.PlayOneShot(sfx.clip);
         }
     }
+
+     public void StopMusic()
+    {
+        musicSource.Stop();
+    }
 }

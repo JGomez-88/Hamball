@@ -17,6 +17,8 @@ public class PlayerController : MonoBehaviour
     private float originalRollSpeed;
     private float originalMass;
 
+    private float lerpFactor = 0.4f;
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -32,6 +34,8 @@ public class PlayerController : MonoBehaviour
         if (transform.position.y < -.9f)
         {
             Destroy(gameObject);
+            audioManager.Instance.StopMusic();
+            audioManager.Instance.PlaySFX("GameOver");
         }
 
         Vector3 moveDirection = new Vector3(moveHorizontal, 0f, moveVertical).normalized;
@@ -51,6 +55,8 @@ public class PlayerController : MonoBehaviour
             rollSpeed *= speedMultiplier;
             rb.mass *= massMultiplier;
         }
+
+        
     }
 
     IEnumerator PowerupCountdownRoutine()
@@ -60,4 +66,16 @@ public class PlayerController : MonoBehaviour
         rollSpeed = originalRollSpeed;
         rb.mass = originalMass;
     }
+
+    public void SetLerpFactor(float factor)
+    {
+        lerpFactor = factor;
+    }
+
+    public float GetOriginalRollSpeed()
+    {
+        return originalRollSpeed;
+    }
+    
+
 }
