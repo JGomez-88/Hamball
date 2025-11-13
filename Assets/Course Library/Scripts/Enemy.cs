@@ -74,11 +74,24 @@ public class Enemy : MonoBehaviour
 
         // Steering = desired - current (kills sideways drift)
         Vector3 steering = (desiredVel - enemyRb.linearVelocity) * seekAccel - enemyRb.linearVelocity * dampingGain;
+        // Prevent upward acceleration (keeps movement on XZ plane)
+        steering.y = 0f;
+        if (enemyRb.linearVelocity.y > 0f)
+            enemyRb.AddForce(Vector3.down * enemyRb.linearVelocity.y * 2f, ForceMode.Acceleration);
+
         enemyRb.AddForce(steering, ForceMode.Acceleration);
+        // Clamp max speed (XZ only)
+        Vector3 flatVel = enemyRb.linearVelocity;
+        flatVel.y = 0f;
+        if (flatVel.sqrMagnitude > maxSpeed * maxSpeed)
+        {
+            flatVel = flatVel.normalized * maxSpeed;
+            enemyRb.linearVelocity = new Vector3(flatVel.x, enemyRb.linearVelocity.y, flatVel.z);
+        }
 
         // Clamp max speed
-        if (enemyRb.linearVelocity.sqrMagnitude > maxSpeed * maxSpeed)
-            enemyRb.linearVelocity = enemyRb.linearVelocity.normalized * maxSpeed;
+        // if (enemyRb.linearVelocity.sqrMagnitude > maxSpeed * maxSpeed)
+        //     enemyRb.linearVelocity = enemyRb.linearVelocity.normalized * maxSpeed;
 
         // If you want spheres to roll naturally, don't set transform.rotation here.
     }
@@ -91,6 +104,8 @@ public class Enemy : MonoBehaviour
             if (hitRb)
             {
                 Vector3 dir = (hitRb.worldCenterOfMass - enemyRb.worldCenterOfMass).normalized;
+                dir.y = 0f; // no upward knockback
+                dir.Normalize();
                 hitRb.AddForce(dir * knockbackImpulse, ForceMode.Impulse);
             }
         }

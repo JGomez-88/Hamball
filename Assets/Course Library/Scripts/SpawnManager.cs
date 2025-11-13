@@ -3,6 +3,7 @@ using UnityEngine;
 public class SpawnManager : MonoBehaviour
 {
     public GameObject enemyPrefab;
+    public GameObject enemy2Prefab;
     public int enemiesPerWave = 2;
     public float spawnRange = 8.5f;
     private int wave = 0;
