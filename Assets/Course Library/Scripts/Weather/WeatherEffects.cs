@@ -16,7 +16,9 @@ public class WeatherEffects : MonoBehaviour
     [SerializeField] WindEffect windEffect;
     [SerializeField] RainEffect rainEffect;
     [SerializeField] SnowEffect snowEffect;
-    [SerializeField] LightingEffect lightningEffect;
+    [SerializeField] LightningEffect lightningEffect;
+
+    [SerializeField] PlayerController player;
 
     void Awake()
     {
@@ -38,7 +40,7 @@ public class WeatherEffects : MonoBehaviour
                 break;
             
             case WeatherState.State.Windy:
-                targetWeatherEffectParameters = windyWeatherParametersWeatherParameters;
+                targetWeatherEffectParameters = windyWeatherParameters;
                 break;
 
             case WeatherState.State.Snowy:
@@ -84,35 +86,70 @@ public class WeatherEffects : MonoBehaviour
         result.rainEmissionRate = Mathf.Lerp(from.rainEmissionRate, to.rainEmissionRate, t);
         result.snowEmissionRate = Mathf.Lerp(from.snowEmissionRate, to.snowEmissionRate, t);
         result.windSpeed = Mathf.Lerp(from.windSpeed, to.windSpeed, t);
-        result.lightingActive = to.lightingActive;
+        result.lightningActive = to.lightningActive;
         result.sunRaysActive = to.sunRaysActive;
         return result;
     }
 
     private void UpdateWeatherEffects(WeatherEffectsParameters weatherEffectsParameters)
     {
-        rainEffect.SetSnowIntensity(weatherEffectsParameters.snowEmissionRate, playerMovement);
-        rainEffect.SetRainIntensity(weatherEffectsParameters.rainEmissionRate, playerMovement);
+        snowEffect.SetSnowIntensity(weatherEffectsParameters.snowEmissionRate);
+        rainEffect.SetRainIntensity(weatherEffectsParameters.rainEmissionRate);
         windEffect.SetWindSpeed(weatherEffectsParameters.windSpeed);
 
-        if(weatherEffectsParameters.lightingActive)
+        if(weatherEffectsParameters.lightningActive)
         {
-            lightingEffect.ActiveLightingEffect();
+            lightningEffect.ActivateLightningEffect();
         }
         else
         {
-            lightingEffect.DeactiveLightingEffect();
+            lightningEffect.DeactivateLightningEffect();
         }
 
         if(weatherEffectsParameters.sunRaysActive)
         {
-            lightingEffect.ActiveSunnyEffect();
+            sunnyEffect.ActivateSunnyEffect();
         }
         else
         {
-            lightingEffect.DeactiveSunnyEffect();
+            sunnyEffect.DeactivateSunnyEffect();
         }
+
+        ApplyWeatherToPlayer(weatherEffectsParameters);
     }
+
+    private void ApplyWeatherToPlayer(WeatherEffectsParameters weather)
+    {
+        if(player == null)
+        {
+            return;
+        }
+
+        float slipperiness = 5f;
+
+        if(weather.rainEmissionRate > 0)
+        {
+            slipperiness = Mathf.Lerp(0.4f, 0.22f, weather.rainEmissionRate / 100f);
+        }
+
+        if(weather.snowEmissionRate > 0)
+        {
+            slipperiness = Mathf.Lerp(slipperiness, 0.18f, weather.snowEmissionRate / 100f);
+        }
+
+        player.SetLerpFactor(slipperiness);
+
+        if(weather.windSpeed > 1.5f)
+        {
+            player.rollSpeed = Mathf.Lerp(5f, 3.5f, weather.windSpeed / 3f);
+        }
+
+        else
+        {
+            player.rollSpeed = 5f;
+        }
+        
+    } 
 
     public WeatherEffectsParameters GetCurrentWeatherEffectParameters()
     {
@@ -139,7 +176,7 @@ public class WeatherEffects : MonoBehaviour
         return snowEffect;
     }
 
-    public LightingEffect GetLightingEffect()
+    public LightningEffect GetLightningEffect()
     {
         return lightningEffect;
     }

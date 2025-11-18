@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class WeatherManager : MonoBehaviour
+public class WeatherTimer : MonoBehaviour
 {
 
     [SerializeField] float timer;

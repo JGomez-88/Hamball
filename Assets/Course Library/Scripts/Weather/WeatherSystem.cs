@@ -1,8 +1,8 @@
 using UnityEngine;
 
-[RequiredComponent(typeof(WeatherTimer))]
-[RequiredComponent(typeof(WeatherState))]
-[RequiredComponent(typeof(WeatherEffects))]
+[RequireComponent(typeof(WeatherTimer))]
+[RequireComponent(typeof(WeatherState))]
+[RequireComponent(typeof(WeatherEffects))]
 public class WeatherSystem : MonoBehaviour
 {
     public WeatherTimer weatherTimer;
@@ -13,15 +13,15 @@ public class WeatherSystem : MonoBehaviour
     {
         if(weatherTimer == null)
         {
-            weatherTimer = GetComponet<WeatherTimer>();
+            weatherTimer = GetComponent<WeatherTimer>();
         }
          if(weatherState == null)
         {
-            weatherState = GetComponet<WeatherState>();
+            weatherState = GetComponent<WeatherState>();
         }
          if(weatherEffects == null)
         {
-            weatherEffects = GetComponet<WeatherEffects>();
+            weatherEffects = GetComponent<WeatherEffects>();
         }
         
     }
@@ -42,7 +42,7 @@ public class WeatherSystem : MonoBehaviour
         weatherState.CycleWeatherState();
     }
 
-    private HandleWeatherChanged(WeatherState.State state)
+    private void HandleWeatherChanged(WeatherState.State state)
     {
         weatherEffects.SetWeatherEffect(state);
     }
