@@ -96,7 +96,7 @@ SphereCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4833220198934702192}
-  m_Material: {fileID: 13400000, guid: a828c619c63e4204db223fd98240d5ec, type: 2}
+  m_Material: {fileID: 13400000, guid: 6dab232089fbf184399b69951b0f0cd3, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -118,7 +118,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4833220198934702192}
   serializedVersion: 4
-  m_Mass: 1.1
+  m_Mass: 1
   m_Drag: 0
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -149,12 +149,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a04671d736f72e84e9f530c1d8d1eb94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  seekAccel: 7
-  maxSpeed: 7
+  seekAccel: 4
+  maxSpeed: 12
   arriveSlowdownRadius: 0.2
-  leadTimeMin: 0.05
-  leadTimeMax: 0.6
-  leadVelWeight: 1
-  dampingGain: 0.5
-  turnRate: 10
-  knockbackImpulse: 10
+  leadTimeMin: 0.06
+  leadTimeMax: 0.5
+  leadVelWeight: 0.2
+  dampingGain: 0.6
+  turnRate: 20
+  knockbackImpulse: 14
+  stillSpeedThreshold: 0.05

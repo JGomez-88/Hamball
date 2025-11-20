@@ -1,116 +1,98 @@
 
-
-
-
-
 using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    //Motion
-    public float seekAccel = 6f;         // how hard the enemy accelerates toward the player
-    public float maxSpeed = 6f;           // clamp so it doesn't jitter
-    public float arriveSlowdownRadius = 2f;  // start easing when this close
+    [Header("Motion")]
+    public float seekAccel = 6f;
+    public float maxSpeed = 6f;
+    public float arriveSlowdownRadius = 2f;
 
+    [Header("Pursuit")]
+    public float leadTimeMin = 0.05f;
+    public float leadTimeMax = 0.6f;
+    public float leadVelWeight = 1.0f;
 
-    //Pursuit
-    public float leadTimeMin = 0.05f;        // small prediction helps a lot
-    public float leadTimeMax = 0.6f;         // don't over-lead
-    public float leadVelWeight = 1.0f;       // how much of player's velocity to trust
+    [Header("Tuning")]
+    public float dampingGain = 0.5f;
+    public float turnRate = 12f;
 
-    //Tuning   
-    public float dampingGain = 0.5f;         // PD damping vs current velocity (0..1)
-    public float turnRate = 12f;             // how quickly to face movement dir
-
-    //Collision
+    [Header("Collision")]
     public float knockbackImpulse = 0.3f;
 
-    private Transform playerTf;
-    private Rigidbody playerRb;
-    private Rigidbody enemyRb;
-    private GameObject player;
+    [Header("Player motion detection")]
+    [SerializeField] float stillSpeedThreshold = 0.05f; // m/s considered "not moving"
 
+    Transform playerTf;
+    Rigidbody playerRb;
+    Rigidbody enemyRb;
 
     void Start()
     {
         enemyRb = GetComponent<Rigidbody>();
-        player = GameObject.Find("Player");
-
-        // Assign playerTf and playerRb here
-        if (player != null) // Always check if player was found
+        var player = GameObject.Find("Player");
+        if (player)
         {
             playerTf = player.transform;
             playerRb = player.GetComponent<Rigidbody>();
         }
+    }
 
+    bool IsPlayerMoving()
+    {
+        if (!playerRb) return false;
+        return playerRb.linearVelocity.sqrMagnitude > stillSpeedThreshold * stillSpeedThreshold;
     }
 
     void FixedUpdate()
     {
-        if (!player) return;
-
-        if (transform.position.y < -3f)
+        if (transform.position.y < -.9f)
         {
             Destroy(gameObject);
         }
 
+        if (!playerTf) return;
 
-        Vector3 playerVel = Vector3.zero;
-        Vector3 toPlayer = (player.transform.position - transform.position);
+        // 1) Read player's velocity first
+        Vector3 playerVel = (playerRb && IsPlayerMoving()) ? playerRb.linearVelocity : Vector3.zero;
+
+        // 2) Predict only if moving; otherwise prediction contributes 0
+        Vector3 toPlayer = playerTf.position - transform.position;
         float dist = toPlayer.magnitude;
         float leadTime = Mathf.Clamp(dist / Mathf.Max(maxSpeed, 0.01f), leadTimeMin, leadTimeMax);
         Vector3 predictedPos = playerTf.position + playerVel * leadTime * leadVelWeight;
+
+        // 3) Seek/arrive toward predicted (or current) position
         Vector3 toPredicted = predictedPos - transform.position;
         float d = toPredicted.magnitude;
 
+        float desiredSpeed = (d < arriveSlowdownRadius)
+            ? Mathf.Lerp(0f, maxSpeed, d / Mathf.Max(arriveSlowdownRadius, 0.0001f))
+            : maxSpeed;
 
-        Vector3 lookDirection = toPlayer.normalized;
+        Vector3 desiredVel = (d > 0.001f) ? (toPredicted / d) * desiredSpeed : Vector3.zero;
 
-        // Accelerate toward player
-        enemyRb.AddForce(lookDirection * seekAccel, ForceMode.Acceleration);
+        // Steering = desired - current (kills sideways drift)
+        Vector3 steering = (desiredVel - enemyRb.linearVelocity) * seekAccel - enemyRb.linearVelocity * dampingGain;
+        enemyRb.AddForce(steering, ForceMode.Acceleration);
 
-        // Clamp max speed for stability
+        // Clamp max speed
         if (enemyRb.linearVelocity.sqrMagnitude > maxSpeed * maxSpeed)
-        {
             enemyRb.linearVelocity = enemyRb.linearVelocity.normalized * maxSpeed;
-        }
-        float desiredSpeed = maxSpeed;
-        if (d < arriveSlowdownRadius)
-        {
-            // Ease speed as we get close to reduce orbiting/jitter
-            desiredSpeed = Mathf.Lerp(0f, maxSpeed, d / Mathf.Max(arriveSlowdownRadius, 0.0001f));
-        }
-        // --- Predictive pursuit: estimate where the player will be ---
 
-
-        if (playerRb) playerVel = playerRb.linearVelocity;
-
-        // lead time scales with distance and our speed capability
-
-        // --- Desired velocity with "arrive" slowdown near target ---
-
-
-        Vector3 desiredDir = (d > 0.001f) ? toPredicted / d : Vector3.zero;
-
+        // If you want spheres to roll naturally, don't set transform.rotation here.
     }
 
-    void OnCollisionEnter(Collision collision)
+    void OnCollisionEnter(Collision c)
     {
-        if (collision.collider.CompareTag("Player"))
+        if (c.collider.CompareTag("Player"))
         {
-            Rigidbody playerRb = collision.collider.attachedRigidbody;
-            if (playerRb != null)
+            var hitRb = c.collider.attachedRigidbody;
+            if (hitRb)
             {
-                // Direction from enemy to player at impact time
-                Vector3 dir = (playerRb.worldCenterOfMass - enemyRb.worldCenterOfMass).normalized;
-
-                // Clear a bit of player draggy velocity so impulse is crisp
-                // (Optional) playerRb.velocity = Vector3.ProjectOnPlane(playerRb.velocity, Vector3.up);
-
-                // Apply the one-time punt
-                playerRb.AddForce(dir * knockbackImpulse, ForceMode.Impulse);
+                Vector3 dir = (hitRb.worldCenterOfMass - enemyRb.worldCenterOfMass).normalized;
+                hitRb.AddForce(dir * knockbackImpulse, ForceMode.Impulse);
             }
         }
     }
 }
-
